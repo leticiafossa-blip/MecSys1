@@ -1,0 +1,122 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Fundo Dark Mode */
+body {
+    background-color: #121212; /* Preto suave */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Container do Login Dark */
+.login-container {
+    width: 100%;
+    max-width: 380px;
+    padding: 40px 30px;
+    background-color: #1e1e1e; /* Cinza escuro */
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    color: #e0e0e0;
+}
+
+/* --- AJUSTE DA LOGO --- */
+.logo-area {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.logo {
+    max-width: 200px; /* Tamanho controlado */
+    height: auto;
+    
+    /* TRUQUE PARA LOGO ESCURA EM DARK MODE: */
+    background-color: #ffffff; /* Fundo branco para destacar a logo */
+    padding: 15px 20px;        /* Espaçamento interno */
+    border-radius: 12px;       /* Bordas arredondadas */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2); /* Sombra suave */
+}
+
+/* Inputs */
+.input-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 15px;
+    background-color: #2c2c2c; /* Input escuro */
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 16px;
+    text-align: center;
+    outline: none;
+    transition: all 0.3s;
+}
+
+input:focus {
+    border-color: #4a6572;
+    background-color: #333;
+    box-shadow: 0 0 8px rgba(74, 101, 114, 0.3);
+}
+
+::placeholder {
+    color: #888;
+}
+
+/* Ícone de Olho */
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #888;
+    z-index: 10;
+}
+
+.toggle-password:hover {
+    color: #fff;
+}
+
+/* Botão Entrar */
+.btn-entrar {
+    background-color: #4a6572;
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    width: 100%;
+    text-transform: uppercase;
+    transition: background-color 0.3s, transform 0.1s;
+    margin-top: 10px;
+}
+
+.btn-entrar:hover {
+    background-color: #344955;
+}
+
+.btn-entrar:active {
+    transform: scale(0.98);
+}
+
+/* Texto de ajuda */
+.help-text {
+    margin-top: 20px;
+    font-size: 0.85rem;
+    color: #666;
+}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuários - MecSys</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/dashboard.css">
+    <link rel="stylesheet" href="../CSS/cadastro.css">
+</head>
+<body>
+    <div class="d-flex" id="wrapper">
+        <div id="sidebar-wrapper">
+            <div class="sidebar-heading"><img src="../logo.png" style="max-width: 140px;"></div>
+            <div class="list-group list-group-flush my-3" id="menu-lateral">
+                <a href="dashboard.html" class="list-group-item list-group-item-action"><i class="fas fa-home me-2"></i> Home</a>
+                <a href="cadastrar-ferramenta.html" class="list-group-item list-group-item-action"><i class="fas fa-plus-circle me-2"></i> Cadastro Ferramenta</a>
+                <a href="cadastro.html" class="list-group-item list-group-item-action"><i class="fas fa-file-signature me-2"></i> Cadastrar OS</a>
+                <a href="usuarios.html" class="list-group-item list-group-item-action active"><i class="fas fa-users me-2"></i> Usuários</a>
+                <a href="ordens-servico.html" class="list-group-item list-group-item-action"><i class="fas fa-list-alt me-2"></i> Ordens de Serviço</a>
+            </div>
+        </div>
+
+        <div id="page-content-wrapper">
+            <nav class="navbar navbar-expand-lg navbar-light bg-transparent py-4 px-4">
+                <div class="d-flex align-items-center w-100 justify-content-between">
+                    <h2 class="fs-2 m-0 primary-text fw-bold">Gestão de Usuários</h2>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalNovoUsuario">
+                        <i class="fas fa-user-plus me-2"></i> Novo Usuário
+                    </button>
+                </div>
+            </nav>
+
+            <div class="container-fluid px-4">
+                <div class="table-responsive">
+                    <table class="table table-custom">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Usuário</th>
+                                <th>Cargo</th>
+                                <th>Setores de Acesso</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-usuarios"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalNovoUsuario" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-dark text-white">
+                    <h5 class="modal-title">Cadastrar Novo Usuário</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formNovoUsuario">
+                        <div class="row g-3">
+                            <div class="col-md-6"><label class="form-label">Nome Completo</label><input type="text" id="nomeUser" class="form-control" required></div>
+                            <div class="col-md-6"><label class="form-label">Data de Nascimento</label><input type="date" id="nascUser" class="form-control" required></div>
+                            <div class="col-md-6"><label class="form-label">Senha Inicial</label><input type="password" id="senhaUser" class="form-control" required></div>
+                            <div class="col-md-6">
+                                <label class="form-label">Cargo</label>
+                                <select id="cargoUser" class="form-select" required>
+                                    <option value="solicitante">Solicitante</option>
+                                    <option value="tecnico">Técnico</option>
+                                    <option value="lideranca">Liderança</option>
+                                    <option value="admin">Administrador</option>
+                                </select>
+                            </div>
+                            <div class="col-md-12">
+                                <label class="form-label">Setores de Acesso</label>
+                                <div class="d-flex gap-3 flex-wrap">
+                                    <div class="form-check"><input class="form-check-input check-setor" type="checkbox" value="Usinagem" id="s1"><label class="form-check-label" for="s1">Usinagem</label></div>
+                                    <div class="form-check"><input class="form-check-input check-setor" type="checkbox" value="Manutenção" id="s2"><label class="form-check-label" for="s2">Manutenção</label></div>
+                                    <div class="form-check"><input class="form-check-input check-setor" type="checkbox" value="Logística" id="s3"><label class="form-check-label" for="s3">Logística</label></div>
+                                    <div class="form-check"><input class="form-check-input check-setor" type="checkbox" value="Qualidade" id="s3b"><label class="form-check-label" for="s3b">Qualidade</label></div>
+                                    <div class="form-check"><input class="form-check-input check-setor" type="checkbox" value="Geral" id="s4"><label class="form-check-label" for="s4">Geral</label></div>
+                                </div>
+                            </div>
+                            </div>
+                        <div class="mt-4 text-end"><button type="submit" class="btn btn-success px-4">Salvar</button></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalEditarUsuario" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-warning">
+                    <h5 class="modal-title fw-bold text-dark">Editar Permissões</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formEditarUsuario">
+                        <input type="hidden" id="editNomeOriginal">
+                        <div class="mb-3"><label class="form-label fw-bold">Usuário</label><input type="text" id="editNomeUser" class="form-control" disabled style="background-color: #e9ecef;"></div>
+                        <div class="mb-3"><label class="form-label fw-bold">Cargo</label><select id="editCargoUser" class="form-select" required><option value="solicitante">Solicitante</option><option value="tecnico">Técnico</option><option value="lideranca">Liderança</option><option value="admin">Administrador</option></select></div>
+                        <div class="mb-3"><label class="form-label fw-bold">Setores de Acesso</label>
+                            <div class="card p-3 bg-light border-0">
+                                <div class="form-check"><input class="form-check-input check-setor-edit" type="checkbox" value="Usinagem" id="e1"><label class="form-check-label" for="e1">Usinagem</label></div>
+                                <div class="form-check"><input class="form-check-input check-setor-edit" type="checkbox" value="Manutenção" id="e2"><label class="form-check-label" for="e2">Manutenção</label></div>
+                                <div class="form-check"><input class="form-check-input check-setor-edit" type="checkbox" value="Logística" id="e3"><label class="form-check-label" for="e3">Logística</label></div>
+                                <div class="form-check"><input class="form-check-input check-setor-edit" type="checkbox" value="Qualidade" id="e3b"><label class="form-check-label" for="e3b">Qualidade</label></div>
+                                <div class="form-check"><input class="form-check-input check-setor-edit" type="checkbox" value="Geral" id="e4"><label class="form-check-label" for="e4">Geral</label></div>
+                            </div>
+                        </div>
+                        <div class="text-end"><button type="submit" class="btn btn-warning fw-bold px-4">Salvar Alterações</button></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../JavaScript/usuarios.js"></script>
+</body>
+</html>

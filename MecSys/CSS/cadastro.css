@@ -1,0 +1,65 @@
+/* Container do Formulário */
+.form-container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    border: 1px solid #edf2f7;
+    max-width: 800px;
+    margin-top: 20px;
+}
+
+/* Estilo dos Inputs */
+.form-control, .form-select {
+    background-color: #f8f9fa;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 0.95rem;
+    color: #495057;
+    transition: all 0.3s;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #fff;
+    border-color: #2c3e50; /* Azul da logo */
+    box-shadow: 0 0 0 3px rgba(44, 62, 80, 0.1);
+}
+
+/* Labels */
+.form-label {
+    font-weight: 600;
+    color: #344955;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+/* Botão Salvar */
+.btn-primary {
+    background-color: #2c3e50;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 10px 30px;
+    transition: transform 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #344955;
+    transform: translateY(-2px);
+}
+
+/* Botão Cancelar */
+.btn-secondary {
+    background-color: #e0e0e0;
+    color: #333;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 10px 30px;
+}
+
+.btn-secondary:hover {
+    background-color: #d6d6d6;
+    color: #000;
+}

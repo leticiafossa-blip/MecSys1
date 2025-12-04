@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novo Usuário - MecSys</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../CSS/dashboard.css">
+    <link rel="stylesheet" href="../CSS/cadastro.css">
+</head>
+<body>
+
+    <div class="d-flex" id="wrapper">
+        <div id="sidebar-wrapper">
+            <div class="sidebar-heading">
+                <img src="../logo.png" alt="MecSys" class="img-fluid" style="max-width: 140px;">
+            </div>
+            
+            <div class="list-group list-group-flush my-3">
+                <a href="dashboard.html" class="list-group-item list-group-item-action">
+                    <i class="fas fa-arrow-left me-2"></i> Voltar ao Dashboard
+                </a>
+                <div class="mt-4 px-3 text-muted text-center">
+                    <small>Área Restrita: <br>Administrador</small>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-content-wrapper">
+            <nav class="navbar navbar-expand-lg navbar-light bg-transparent py-4 px-4">
+                <div class="d-flex align-items-center">
+                    <h2 class="fs-2 m-0 primary-text fw-bold text-danger">
+                        <i class="fas fa-users-cog me-2"></i>Cadastro de Usuário
+                    </h2>
+                </div>
+            </nav>
+
+            <div class="container-fluid px-4">
+                <div class="form-container border-danger border-top border-3">
+                    <form id="formUsuario">
+                        <div class="row g-3">
+                            
+                            <div class="col-md-6">
+                                <label for="nomeUser" class="form-label">Nome de Usuário (Login)</label>
+                                <input type="text" class="form-control" id="nomeUser" placeholder="Ex: joao.silva" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="senhaUser" class="form-label">Senha de Acesso</label>
+                                <input type="password" class="form-control" id="senhaUser" placeholder="******" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="setorUser" class="form-label">Setor do Colaborador</label>
+                                <select id="setorUser" class="form-select" required>
+                                    <option value="" selected disabled>Selecione...</option>
+                                    <option value="Usinagem">Usinagem</option>
+                                    <option value="Manutenção">Manutenção</option>
+                                    <option value="Logística">Logística</option>
+                                    <option value="Qualidade">Qualidade</option>
+                                    <option value="Administrativo">Administrativo</option>
+                                    <option value="Geral">Geral (Acesso a tudo)</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="cargoUser" class="form-label">Cargo (Nível de Acesso)</label>
+                                <select id="cargoUser" class="form-select" required>
+                                    <option value="" selected disabled>Selecione...</option>
+                                    <option value="solicitante">Solicitante (Apenas abre OS)</option>
+                                    <option value="tecnico">Técnico (Visualiza OS do Setor)</option>
+                                    <option value="lideranca">Liderança (Gestão do Setor)</option>
+                                    <option value="admin" class="text-danger fw-bold">Administrador (Acesso Total)</option>
+                                </select>
+                                <div class="form-text">Cuidado ao atribuir permissão de Administrador.</div>
+                            </div>
+
+                            <div class="col-12 mt-4 d-flex justify-content-end gap-2">
+                                <a href="dashboard.html" class="btn btn-secondary px-4">Cancelar</a>
+                                <button type="submit" class="btn btn-danger px-4">Criar Acesso</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../JavaScript/cadastro-usuario.js"></script>
+</body>
+</html>
